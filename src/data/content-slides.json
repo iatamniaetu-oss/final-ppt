@@ -1,0 +1,13 @@
+{
+  "cover": { "title": "العنوان والهوية", "section": "01 الغلاف" },
+  "problem-solution": { "title": "المشكلة والحل", "section": "02 المشكلة والحل" },
+  "innovation": { "title": "الجوانب الابتكارية", "section": "03 الابتكار" },
+  "market": { "title": "تحليل السوق والمنافسة", "section": "04 السوق والمنافسة" },
+  "production-plan": { "title": "خطة الإنتاج والتنظيم", "section": "05 الإنتاج والتنظيم" },
+  "finance": { "title": "التكاليف والإيرادات", "section": "06 التكاليف والإيرادات" },
+  "business-model-canvas": { "title": "نموذج الأعمال التجاري", "section": "07 نموذج الأعمال" },
+  "prototype": { "title": "النموذج الأولي", "section": "08 النموذج الأولي" },
+  "certificates": { "title": "الشهادات والأنشطة", "section": "09 الشهادات" },
+  "solution": { "title": "الحل", "section": "10 الحل" },
+  "closing": { "title": "الخاتمة", "section": "11 الخاتمة" }
+}

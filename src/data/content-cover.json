@@ -1,0 +1,37 @@
+{
+  "chipLabel": "منصة سفر ذكية",
+  "points": [
+    { "label": "نقطة انطلاق", "position": "right-8 top-8" },
+    { "label": "عرض موثوق", "position": "right-24 top-24" },
+    { "label": "حجز مؤكد", "position": "left-10 bottom-10" }
+  ],
+  "bottomStats": {
+    "experienceLabel": "التجربة",
+    "experienceValue": "رحلة قرار واضحة",
+    "impactLabel": "الأثر",
+    "impactValue": "ثقة وحجز أسرع"
+  },
+  "sectionTitle": {
+    "eyebrow": "مناقشة مشروع سفري",
+    "kicker": "منصة رقمية لتنظيم النقل البري وحجز الرحلات، بواجهة عربية واضحة وتجربة مناسبة للمسافر والوكالة.",
+    "title": "Safarii يحوّل رحلة البحث والحجز إلى تجربة أكثر وضوحًا وثقة"
+  },
+  "cards": {
+    "projectTitleLabel": "عنوان المشروع",
+    "projectTitle": "منصة رقمية لتنظيم النقل البري وحجز الرحلات",
+    "brandLabel": "الاسم التجاري",
+    "brandName": "Safarii",
+    "teamLabel": "أعضاء الفريق",
+    "teamMembers": [
+      "عثامنية اسماعيل",
+      "بولبدة الياس",
+      "بن تريعة علي",
+      "قسم الله نعيم",
+      "بوضياف ضياء الدين"
+    ],
+    "supervisorsLabel": "المشرفون",
+    "supervisors": ["قسم الله نور الدين", "بخوش عمارة"],
+    "identityLabel": "هوية العرض",
+    "identityText": "عرض دفاع أكاديمي بمساحة منظمة، جاهز للشاشة الكبيرة والبروجكتور."
+  }
+}

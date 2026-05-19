@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    color: #f4f1e8;
+    background: #020604;
+    line-height: 1.55;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at top left, rgba(120, 245, 189, 0.08), transparent 26%),
+      radial-gradient(circle at top right, rgba(216, 179, 92, 0.08), transparent 24%),
+      linear-gradient(135deg, #020604 0%, #05100d 46%, #071711 100%);
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  img,
+  svg {
+    display: block;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p {
+    margin: 0;
+  }
+
+  [dir='rtl'] {
+    letter-spacing: 0;
+  }
+
+  [dir='rtl'] :where(h1, h2, h3, p, li) {
+    text-align: right;
+  }
+
+  ::selection {
+    color: #020604;
+    background: #78f5bd;
+  }
+}
+
+@layer components {
+  .cinematic-shell {
+    @apply min-h-screen bg-safarii-stage text-safarii-ivory;
+  }
+
+  .cinematic-panel {
+    @apply border border-white/10 bg-white/[0.07] shadow-emerald backdrop-blur-xl;
+  }
+
+  .deck-slide {
+    @apply relative h-full overflow-hidden rounded-[1.75rem] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02))] px-5 py-5 shadow-emerald backdrop-blur-2xl lg:px-7 lg:py-7 xl:rounded-[2rem] xl:px-12 xl:py-10;
+  }
+
+  .deck-slide::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(120, 245, 189, 0.12), transparent 22%),
+      radial-gradient(circle at 84% 12%, rgba(216, 179, 92, 0.1), transparent 20%);
+    pointer-events: none;
+  }
+
+  .deck-grid {
+    @apply relative z-10 grid h-full min-h-0 gap-3 lg:gap-4 xl:gap-8;
+  }
+
+  .eyebrow-chip {
+    @apply inline-flex w-fit items-center rounded-full border border-safarii-mint/20 bg-safarii-mint/10 px-3 py-1.5 text-xs font-semibold text-safarii-mint/90 lg:px-4 lg:py-2 lg:text-sm;
+  }
+
+  .soft-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .rtl-mix {
+    unicode-bidi: plaintext;
+  }
+
+  .ltr-inline {
+    direction: ltr;
+    unicode-bidi: embed;
+    display: inline-block;
+  }
+
+  .asset-plate {
+    @apply relative overflow-hidden rounded-[1.3rem] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.025))];
+  }
+
+  .asset-plate::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at top, rgba(120, 245, 189, 0.14), transparent 36%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+    pointer-events: none;
+  }
+}

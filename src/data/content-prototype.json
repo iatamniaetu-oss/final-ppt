@@ -1,0 +1,99 @@
+{
+  "sectionTitle": {
+    "eyebrow": "النموذج الأولي",
+    "kicker": "هذه المحاكاة توضح كيف ينتقل المستخدم من اختيار الوجهة إلى الحجز، وكيف يظهر الأثر مباشرة داخل لوحة الوكالة.",
+    "title": "النموذج يثبت قيمة المنتج لا شكله فقط"
+  },
+  "simulationValue": {
+    "label": "قيمة المحاكاة",
+    "text": "المسافر يحجز في دقائق، والوكالة ترى مباشرة أثر الحجز على عدد الطلبات والمسافرين والإيراد."
+  },
+  "screenshots": {
+    "title": "لقطات واجهة اختيارية",
+    "badge": "محليًا فقط",
+    "items": [
+      { "label": "مكان لقطة واجهة المسافر", "alt": "Prototype screenshot slot A" },
+      { "label": "مكان لقطة لوحة الوكالة", "alt": "Prototype screenshot slot B" }
+    ]
+  },
+  "passengerApp": {
+    "title": "تطبيق المسافر",
+    "subtitle": "Passenger app",
+    "stepTemplate": "Step {step}/5",
+    "statusTitle": "الحالة الحالية",
+    "stepMessages": [
+      "الخطوة الأولى: اختيار الوجهة المناسبة.",
+      "الخطوة الثانية: ظهور الرحلات المتاحة للمقارنة.",
+      "الخطوة الثالثة: تثبيت الطلب والتحول إلى حجز فعلي.",
+      "الخطوة الرابعة: إصدار التذكرة الرقمية مباشرة.",
+      "الخطوة الخامسة: تحديث لوحة الوكالة وإظهار أثر الحجز."
+    ]
+  },
+  "booking": {
+    "title": "الرحلات والحجز",
+    "tripHint": "عرض منظم وقابل للحجز",
+    "perPassenger": "per passenger",
+    "selectedOfferLabel": "العرض المختار",
+    "confirmButton": {
+      "idle": "تأكيد الحجز الآن",
+      "loading": "جار إصدار التذكرة..."
+    }
+  },
+  "ticket": {
+    "eyebrow": "Digital ticket",
+    "title": "تم إنشاء الحجز بنجاح",
+    "timeLabel": "الوقت",
+    "priceLabel": "السعر",
+    "passengerIdLabel": "Passenger ID",
+    "passengerIdValue": "SF-2048-A7",
+    "syncedNote": "تمت مزامنة التذكرة مع لوحة الوكالة في نفس اللحظة"
+  },
+  "agency": {
+    "title": "لوحة الوكالة",
+    "subtitle": "Agency dashboard",
+    "state": { "synced": "Updated live", "pending": "Waiting sync" },
+    "metrics": {
+      "bookingsLabel": "الحجوزات",
+      "passengersLabel": "المسافرون",
+      "revenueLabel": "Revenue / k DZD",
+      "revenueSuffix": "k",
+      "liveBadge": "live"
+    },
+    "impact": {
+      "title": "أثر واضح للمحاكاة",
+      "headlineTemplateSynced": "تم تسجيل حجز جديد على وجهة {city}",
+      "headlineTemplatePending": "طلب الحجز إلى {city} في انتظار التأكيد",
+      "noteSynced": "تحديث فوري في عدد المسافرين والإيراد، ما يثبت القيمة التشغيلية للمنصة.",
+      "notePending": "سيظهر الأثر مباشرة بعد إصدار التذكرة الرقمية."
+    }
+  },
+  "destinations": [
+    {
+      "id": "oran",
+      "city": "وهران",
+      "subtitle": "رحلة بحرية وترفيهية",
+      "trips": [
+        { "id": "oran-am", "name": "رحلة الصباح", "time": "08:30", "price": "4,800 دج" },
+        { "id": "oran-pm", "name": "رحلة الغروب", "time": "17:15", "price": "5,200 دج" }
+      ]
+    },
+    {
+      "id": "tipaza",
+      "city": "تيبازة",
+      "subtitle": "ثقافة وشاطئ في يوم واحد",
+      "trips": [
+        { "id": "tipaza-am", "name": "برنامج عائلي", "time": "09:00", "price": "4,200 دج" },
+        { "id": "tipaza-vip", "name": "رحلة مميزة", "time": "10:15", "price": "5,900 دج" }
+      ]
+    },
+    {
+      "id": "ghardaia",
+      "city": "غرداية",
+      "subtitle": "تجربة تراث محلي",
+      "trips": [
+        { "id": "ghardaia-classic", "name": "مسار الواحات", "time": "07:45", "price": "7,400 دج" },
+        { "id": "ghardaia-plus", "name": "جولة موسعة", "time": "11:00", "price": "8,100 دج" }
+      ]
+    }
+  ]
+}

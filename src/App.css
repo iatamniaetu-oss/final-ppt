@@ -1,0 +1,68 @@
+.presentation-frame {
+  isolation: isolate;
+}
+
+.presentation-main {
+  transition: padding 240ms ease;
+}
+
+.presentation-main--framed {
+  padding: 4.8rem 1rem 1rem;
+}
+
+.presentation-main--immersive {
+  padding: 0.75rem;
+}
+
+.presentation-stage {
+  aspect-ratio: 16 / 9;
+  transition:
+    width 260ms ease,
+    transform 260ms ease;
+}
+
+.presentation-stage--framed {
+  width: min(100%, calc((100vh - 6rem) * 16 / 9), 1500px);
+}
+
+.presentation-stage--immersive {
+  width: min(100%, calc((100vh - 1.5rem) * 16 / 9), 1660px);
+}
+
+@media (min-width: 768px) {
+  .presentation-main--framed {
+    padding: 5.25rem 1.25rem 1.25rem;
+  }
+
+  .presentation-main--immersive {
+    padding: 0.9rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .presentation-main--framed {
+    padding: 5.7rem 2rem 1.4rem;
+  }
+
+  .presentation-main--immersive {
+    padding: 1rem 1.1rem;
+  }
+
+  .presentation-stage--framed {
+    width: min(100%, calc((100vh - 6.9rem) * 16 / 9), 1520px);
+  }
+}
+
+@media (min-width: 1280px) {
+  .presentation-main--framed {
+    padding: 6.3rem 3.5rem 1.8rem;
+  }
+
+  .presentation-main--immersive {
+    padding: 1rem 1.25rem;
+  }
+
+  .presentation-stage--framed {
+    width: min(100%, calc((100vh - 7.8rem) * 16 / 9), 1540px);
+  }
+}
