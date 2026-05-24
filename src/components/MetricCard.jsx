@@ -1,14 +1,24 @@
 import GlassCard from './GlassCard'
 
-function MetricCard({ label, value, note }) {
+function MetricCard({ label, note, value }) {
   return (
-    <GlassCard className="min-h-[160px] p-4 text-right lg:min-h-[180px] lg:p-5 xl:min-h-[210px] xl:p-7">
-      <div className="mb-5 h-px w-12 bg-gradient-to-l from-safarii-mint to-transparent xl:mb-8 xl:w-16" />
-      <p className="text-sm font-semibold text-safarii-mint/85">{label}</p>
-      <p className="mt-3 text-[2rem] font-semibold leading-none text-safarii-ivory lg:text-[2.3rem] xl:mt-4 xl:text-[3.1rem]">
+    <GlassCard className="flex flex-col p-5 xl:p-7">
+      {/* Accent line */}
+      <div className="mb-4 h-px w-10 bg-gradient-to-l from-safarii-mint to-transparent xl:mb-6 xl:w-14" />
+      {/* Label */}
+      <p className="arabic text-[0.85rem] font-semibold text-safarii-mint/80 xl:text-[0.95rem]">
+        {label}
+      </p>
+      {/* Big value */}
+      <p className="mt-3 font-display text-[2.2rem] font-semibold leading-none tracking-tight text-safarii-ivory xl:mt-4 xl:text-[2.8rem]">
         {value}
       </p>
-      {note ? <p className="mt-3 text-[0.95rem] leading-7 text-safarii-smoke lg:text-[1rem] xl:mt-5 xl:text-lg xl:leading-8">{note}</p> : null}
+      {/* Note */}
+      {note ? (
+        <p className="arabic mt-3 text-[0.9rem] leading-7 text-safarii-smoke xl:mt-4 xl:text-[0.98rem] xl:leading-8">
+          {note}
+        </p>
+      ) : null}
     </GlassCard>
   )
 }

@@ -1,46 +1,51 @@
 import { motion } from 'framer-motion'
 import { content } from '../data/content'
 
-function ProgressRail({ activeIndex, navVisible, onSelect, slides }) {
+function ProgressRail({ activeIndex, navVisible, onSelect, slides, themeMode }) {
+  const isDayMode = themeMode === 'day'
   const gotoTemplate = content.ui.progressRail.gotoAriaLabelTemplate
   const formatGoto = (title) => gotoTemplate.replace('{title}', title)
 
   return (
     <motion.aside
-      animate={{
-        opacity: navVisible ? 1 : 0,
-        x: navVisible ? 0 : 18,
-      }}
-      className="pointer-events-none absolute right-4 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-center gap-2.5 xl:right-6 lg:flex"
-      transition={{ duration: 0.22, ease: 'easeOut' }}
+      animate={{ opacity: navVisible ? 1 : 0, x: navVisible ? 0 : 20 }}
+      className="pointer-events-none absolute right-5 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-center gap-2 lg:flex xl:right-7"
+      transition={{ duration: 0.24, ease: 'easeOut' }}
     >
-      <div className="h-12 w-px bg-gradient-to-b from-transparent via-white/20 to-white/10 xl:h-20" />
+      {/* Top fade line */}
+      <div className={`h-10 w-px bg-gradient-to-b ${isDayMode ? 'from-transparent to-slate-400/30' : 'from-transparent to-white/15'}`} />
+
       {slides.map((slide, index) => {
         const isActive = index === activeIndex
 
         return (
-          <button
-            aria-label={formatGoto(slide.title)}
-            className={[
-              'pointer-events-auto group relative flex h-9 w-9 items-center justify-center rounded-full border transition duration-200',
-              isActive
-                ? 'border-safarii-mint bg-safarii-mint text-safarii-void shadow-[0_0_28px_rgba(120,245,189,0.35)]'
-                : 'border-white/15 bg-white/[0.04] text-white/45 hover:border-safarii-mint/60 hover:text-safarii-mint',
-            ].join(' ')}
-            key={slide.id}
-            onClick={() => onSelect(index)}
-            type="button"
-          >
-            <span className="text-[0.72rem] font-semibold" dir="ltr">
-              {String(index + 1).padStart(2, '0')}
-            </span>
-            <span className="pointer-events-none absolute right-12 min-w-max rounded-xl border border-white/10 bg-safarii-night/90 px-3 py-2 text-right text-xs font-medium text-safarii-ivory opacity-0 shadow-emerald backdrop-blur transition group-hover:opacity-100">
-              {slide.title}
-            </span>
-          </button>
+          <div className="relative" key={slide.id}>
+            <button
+              aria-label={formatGoto(slide.title)}
+              className="pointer-events-auto group relative flex items-center justify-center transition-all duration-250"
+              onClick={() => onSelect(index)}
+              type="button"
+            >
+              <motion.div
+                animate={{
+                  width: isActive ? 24 : 8,
+                  backgroundColor: isActive ? (isDayMode ? '#0f766e' : '#78f5bd') : (isDayMode ? 'rgba(30,41,59,0.22)' : 'rgba(255,255,255,0.22)'),
+                  boxShadow: isActive ? (isDayMode ? '0 0 12px rgba(15,118,110,0.2)' : '0 0 12px rgba(120,245,189,0.5)') : '0 0 0px transparent',
+                }}
+                className="h-2 rounded-full"
+                transition={{ duration: 0.22, ease: 'easeOut' }}
+              />
+              {/* Hover tooltip */}
+              <span className={`pointer-events-none absolute right-8 min-w-max rounded-xl border px-3 py-2 text-right text-[0.72rem] font-medium opacity-0 backdrop-blur-xl transition-opacity duration-150 group-hover:opacity-100 ${isDayMode ? 'border-slate-200 bg-white/95 text-slate-700 shadow-[0_14px_34px_rgba(15,23,42,0.12)]' : 'border-white/10 bg-safarii-pine/95 text-safarii-ivory shadow-keynote'}`}>
+                {slide.title}
+              </span>
+            </button>
+          </div>
         )
       })}
-      <div className="h-12 w-px bg-gradient-to-b from-white/10 via-white/20 to-transparent xl:h-20" />
+
+      {/* Bottom fade line */}
+      <div className={`h-10 w-px bg-gradient-to-b ${isDayMode ? 'from-slate-400/30 to-transparent' : 'from-white/15 to-transparent'}`} />
     </motion.aside>
   )
 }

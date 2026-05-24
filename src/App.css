@@ -1,68 +1,464 @@
+/* ─── Nav + Stage layout ─── */
+
+:root {
+  --nav-h: 56px;
+}
+
 .presentation-frame {
   isolation: isolate;
 }
 
 .presentation-main {
-  transition: padding 240ms ease;
+  transition: padding 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .presentation-main--framed {
-  padding: 4.8rem 1rem 1rem;
+  padding: calc(var(--nav-h) + 0.75rem) 0.75rem 0.75rem;
 }
 
 .presentation-main--immersive {
-  padding: 0.75rem;
+  padding: 0.5rem;
 }
 
 .presentation-stage {
   aspect-ratio: 16 / 9;
   transition:
-    width 260ms ease,
-    transform 260ms ease;
+    width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .presentation-stage--framed {
-  width: min(100%, calc((100vh - 6rem) * 16 / 9), 1500px);
+  width: min(100%, calc((100vh - var(--nav-h) - 1.6rem) * 16 / 9), 1560px);
 }
 
 .presentation-stage--immersive {
-  width: min(100%, calc((100vh - 1.5rem) * 16 / 9), 1660px);
+  width: min(100%, calc((100vh - 1rem) * 16 / 9), 1700px);
+}
+
+@media (min-width: 1800px) and (min-height: 1000px) {
+  .presentation-main--framed,
+  .presentation-main--immersive {
+    padding: 0;
+  }
+
+  .presentation-stage--framed,
+  .presentation-stage--immersive {
+    width: min(100vw, calc(100vh * 16 / 9));
+  }
+}
+
+.presentation-frame.theme-day {
+  --shell-bg: linear-gradient(180deg, #fbfaf7 0%, #f3efe8 100%);
+  --day-text: #0f172a;
+  --day-muted: #526074;
+  --day-border: rgba(148, 163, 184, 0.24);
+  --day-surface: rgba(255, 255, 255, 0.86);
+  --day-surface-strong: rgba(255, 255, 255, 0.95);
+  --day-accent: #0f766e;
+  --day-accent-soft: rgba(15, 118, 110, 0.1);
+  --day-gold: #a16207;
+  color: var(--day-text);
+}
+
+.presentation-frame.theme-day .cinematic-shell {
+  background: var(--shell-bg);
+}
+
+.presentation-frame.theme-day .deck-slide {
+  border-color: var(--day-border);
+  background:
+    radial-gradient(ellipse at 50% -30%, rgba(15, 118, 110, 0.03) 0%, transparent 52%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(247, 244, 238, 0.98) 100%);
+}
+
+.presentation-frame.theme-day .cover-slide header,
+.presentation-frame.theme-day .cover-slide footer {
+  border-color: var(--day-border) !important;
+  background: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: none !important;
+}
+
+.presentation-frame.theme-day .cover-slide .eyebrow-chip {
+  background: var(--day-accent-soft);
+  border-color: rgba(15, 118, 110, 0.18);
+}
+
+.presentation-frame.theme-day .cover-slide [class*='bg-white/[0.018]'],
+.presentation-frame.theme-day .cover-slide [class*='bg-white/[0.06]'] {
+  background: rgba(255, 255, 255, 0.74) !important;
+}
+
+.presentation-frame.theme-day .cover-slide [class*='text-white'] {
+  color: #172033 !important;
+}
+
+.presentation-frame.theme-day .presentation-stage [class*='bg-[#04110b]'],
+.presentation-frame.theme-day .presentation-stage [class*='bg-[#050f09]'],
+.presentation-frame.theme-day .presentation-stage [class*='bg-[#020a04]'] {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(247, 244, 238, 0.98) 100%) !important;
+  color: var(--day-text) !important;
+}
+
+.presentation-frame.theme-day .presentation-stage [class*='bg-black/30'],
+.presentation-frame.theme-day .presentation-stage [class*='bg-black/40'],
+.presentation-frame.theme-day .presentation-stage [class*='bg-black/50'],
+.presentation-frame.theme-day .presentation-stage [class*='bg-black/60'],
+.presentation-frame.theme-day .presentation-stage [class*='bg-black/70'],
+.presentation-frame.theme-day .presentation-stage [class*='bg-black/80'] {
+  background-color: rgba(255, 255, 255, 0.84) !important;
+}
+
+.presentation-frame.theme-day .presentation-stage [class*='bg-white/[0.02]'],
+.presentation-frame.theme-day .presentation-stage [class*='bg-white/[0.03]'],
+.presentation-frame.theme-day .presentation-stage [class*='bg-white/[0.04]'],
+.presentation-frame.theme-day .presentation-stage [class*='bg-white/[0.05]'],
+.presentation-frame.theme-day .presentation-stage [class*='bg-white/[0.06]'] {
+  background-color: rgba(255, 255, 255, 0.82) !important;
+}
+
+.presentation-frame.theme-day .presentation-stage [class*='border-white/[0.05]'],
+.presentation-frame.theme-day .presentation-stage [class*='border-white/[0.06]'],
+.presentation-frame.theme-day .presentation-stage [class*='border-white/[0.07]'],
+.presentation-frame.theme-day .presentation-stage [class*='border-white/[0.08]'],
+.presentation-frame.theme-day .presentation-stage [class*='border-white/[0.09]'],
+.presentation-frame.theme-day .presentation-stage [class*='border-white/[0.1]'],
+.presentation-frame.theme-day .presentation-stage [class*='border-white/[0.15]'] {
+  border-color: var(--day-border) !important;
+}
+
+.presentation-frame.theme-day .presentation-stage [class*='text-white/'] {
+  color: var(--day-muted) !important;
+}
+
+.presentation-frame.theme-day .problem-solution,
+.presentation-frame.theme-day .business-model-canvas,
+.presentation-frame.theme-day .finance-slide,
+.presentation-frame.theme-day .gantt-board {
+  color: var(--day-text) !important;
+}
+
+.presentation-frame.theme-day .business-model-canvas {
+  background:
+    radial-gradient(circle at 18% 14%, rgba(15, 118, 110, 0.045) 0%, transparent 28%),
+    radial-gradient(circle at 78% 12%, rgba(161, 98, 7, 0.04) 0%, transparent 22%),
+    linear-gradient(180deg, #ffffff 0%, #f4f1eb 100%) !important;
+}
+
+.presentation-frame.theme-day .business-model-canvas .deck-grid,
+.presentation-frame.theme-day .business-model-canvas .min-h-0.flex-1.overflow-hidden.rounded-\[1\.1rem\],
+.presentation-frame.theme-day .business-model-canvas .border-white\/8 {
+  background: var(--day-surface) !important;
+  border-color: var(--day-border) !important;
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.08) !important;
+}
+
+.presentation-frame.theme-day .business-model-canvas [class*='bg-[#04110b]'],
+.presentation-frame.theme-day .business-model-canvas [class*='bg-black/50'],
+.presentation-frame.theme-day .business-model-canvas [class*='bg-white/[0.008]'] {
+  background-color: var(--day-surface-strong) !important;
+}
+
+.presentation-frame.theme-day .business-model-canvas [class*='text-white/64'],
+.presentation-frame.theme-day .business-model-canvas [class*='text-white/78'],
+.presentation-frame.theme-day .business-model-canvas [class*='text-white'] {
+  color: var(--day-muted) !important;
+}
+
+.presentation-frame.theme-day .prototype-slide {
+  background:
+    radial-gradient(circle at 20% 10%, rgba(15, 118, 110, 0.045) 0%, transparent 26%),
+    radial-gradient(circle at 80% 14%, rgba(161, 98, 7, 0.04) 0%, transparent 24%),
+    linear-gradient(180deg, #ffffff 0%, #f4f1eb 100%) !important;
+}
+
+.presentation-frame.theme-day .prototype-slide .border-white\/\[0\.07\],
+.presentation-frame.theme-day .prototype-slide .border-white\/\[0\.06\],
+.presentation-frame.theme-day .prototype-slide .border-white\/\[0\.15\] {
+  border-color: rgba(148, 163, 184, 0.22) !important;
+}
+
+.presentation-frame.theme-day .prototype-slide [class*='bg-[#050f09]'],
+.presentation-frame.theme-day .prototype-slide [class*='bg-white/[0.03]'],
+.presentation-frame.theme-day .prototype-slide [class*='bg-white/[0.02]'],
+.presentation-frame.theme-day .prototype-slide [class*='bg-black/40'],
+.presentation-frame.theme-day .prototype-slide [class*='bg-black/60'] {
+  background-color: var(--day-surface) !important;
+}
+
+.presentation-frame.theme-day .prototype-slide [class*='text-safarii-ivory'],
+.presentation-frame.theme-day .prototype-slide [class*='text-safarii-smoke'],
+.presentation-frame.theme-day .prototype-slide [class*='text-white/80'] {
+  color: var(--day-muted) !important;
+}
+
+.presentation-frame.theme-day .prototype-slide .shadow-keynote {
+  box-shadow: 0 12px 34px rgba(15, 23, 42, 0.1) !important;
+}
+
+.presentation-frame.theme-day .certificates-slide {
+  background:
+    radial-gradient(circle at 18% 10%, rgba(15, 118, 110, 0.035) 0%, transparent 26%),
+    radial-gradient(circle at 82% 12%, rgba(161, 98, 7, 0.035) 0%, transparent 24%),
+    linear-gradient(180deg, #ffffff 0%, #f4f1eb 100%) !important;
+}
+
+.presentation-frame.theme-day .certificates-slide .glass-panel--subtle,
+.presentation-frame.theme-day .certificates-slide .border-white\/\[0\.06\],
+.presentation-frame.theme-day .certificates-slide .border-white\/\[0\.1\] {
+  border-color: var(--day-border) !important;
+  background: var(--day-surface) !important;
+}
+
+.presentation-frame.theme-day .certificates-slide [class*='bg-black/80'],
+.presentation-frame.theme-day .certificates-slide [class*='bg-black/70'],
+.presentation-frame.theme-day .certificates-slide [class*='bg-black/50'] {
+  background-color: var(--day-surface-strong) !important;
+}
+
+.presentation-frame.theme-day .certificates-slide [class*='text-white/80'],
+.presentation-frame.theme-day .certificates-slide [class*='text-white/66'] {
+  color: var(--day-muted) !important;
+}
+
+.presentation-frame.theme-day .certificates-slide .shadow-keynote {
+  box-shadow: 0 12px 34px rgba(15, 23, 42, 0.1) !important;
+}
+
+.presentation-frame.theme-day .problem-solution > div:first-child {
+  opacity: 0.65 !important;
+}
+
+.presentation-frame.theme-day .problem-solution .soft-grid,
+.presentation-frame.theme-day .problem-solution [class*='bg-[radial-gradient(circle at 16% 14%'],
+.presentation-frame.theme-day .problem-solution [class*='bg-[radial-gradient(circle at 86% 18%'],
+.presentation-frame.theme-day .problem-solution [class*='bg-[radial-gradient(circle at 84% 82%'],
+.presentation-frame.theme-day .problem-solution [class*='bg-[radial-gradient(circle at 14% 82%'] {
+  opacity: 0.18 !important;
+}
+
+.presentation-frame.theme-day .problem-solution .deck-slide,
+.presentation-frame.theme-day .business-model-canvas .deck-slide,
+.presentation-frame.theme-day .business-model-canvas .deck-grid,
+.presentation-frame.theme-day .finance-slide,
+.presentation-frame.theme-day .gantt-board {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.995) 0%, rgba(246, 243, 237, 0.995) 100%) !important;
+}
+
+.presentation-frame.theme-day .problem-solution .eyebrow-chip,
+.presentation-frame.theme-day .business-model-canvas .eyebrow-chip,
+.presentation-frame.theme-day .finance-eyebrow,
+.presentation-frame.theme-day .finance-panel-kicker,
+.presentation-frame.theme-day .gantt-dev-kicker,
+.presentation-frame.theme-day .gantt-dev-card-title {
+  color: var(--day-accent) !important;
+}
+
+.presentation-frame.theme-day .problem-solution .rowGridClass,
+.presentation-frame.theme-day .problem-solution .group,
+.presentation-frame.theme-day .business-model-canvas [class*='rounded-[1.35rem]'],
+.presentation-frame.theme-day .business-model-canvas [class*='rounded-[1.8rem]'],
+.presentation-frame.theme-day .finance-panel,
+.presentation-frame.theme-day .finance-kpi-card,
+.presentation-frame.theme-day .finance-revenue-card,
+.presentation-frame.theme-day .finance-assumptions-card,
+.presentation-frame.theme-day .finance-revenue-equation,
+.presentation-frame.theme-day .finance-total-badge,
+.presentation-frame.theme-day .gantt-dev-hero,
+.presentation-frame.theme-day .gantt-ai-workflow,
+.presentation-frame.theme-day .gantt-dev-card,
+.presentation-frame.theme-day .gantt-capability-card,
+.presentation-frame.theme-day .gantt-architecture-node,
+.presentation-frame.theme-day .gantt-lightbox-viewport,
+.presentation-frame.theme-day .gantt-lightbox-control,
+.presentation-frame.theme-day .gantt-lightbox-reset {
+  background-color: rgba(255, 255, 255, 0.84) !important;
+  border-color: var(--day-border) !important;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06) !important;
+  backdrop-filter: none !important;
+}
+
+.presentation-frame.theme-day .finance-slide .finance-bg-grid,
+.presentation-frame.theme-day .finance-slide .finance-bg-flow {
+  opacity: 0.06 !important;
+}
+
+.presentation-frame.theme-day .finance-slide .finance-title,
+.presentation-frame.theme-day .finance-slide .finance-kpi-value,
+.presentation-frame.theme-day .finance-slide .finance-panel-title,
+.presentation-frame.theme-day .finance-slide .finance-revenue-card p,
+.presentation-frame.theme-day .finance-slide .finance-revenue-equation p,
+.presentation-frame.theme-day .finance-slide .finance-year-card b,
+.presentation-frame.theme-day .finance-slide .finance-year-card p,
+.presentation-frame.theme-day .finance-slide .finance-year-card em,
+.presentation-frame.theme-day .finance-slide .finance-cost-row span,
+.presentation-frame.theme-day .finance-slide .finance-cost-row strong,
+.presentation-frame.theme-day .finance-slide .finance-cost-row em,
+.presentation-frame.theme-day .finance-slide .finance-revenue-card small,
+.presentation-frame.theme-day .finance-slide .finance-assumptions-card span,
+.presentation-frame.theme-day .finance-slide .finance-subtitle {
+  color: var(--day-text) !important;
+}
+
+.presentation-frame.theme-day .finance-slide .finance-profit-chip,
+.presentation-frame.theme-day .finance-slide .finance-total-badge,
+.presentation-frame.theme-day .finance-slide .finance-kpi-id,
+.presentation-frame.theme-day .finance-slide .finance-revenue-card span,
+.presentation-frame.theme-day .finance-slide .finance-equation-line b,
+.presentation-frame.theme-day .finance-slide .finance-cost-row.is-gold em,
+.presentation-frame.theme-day .finance-slide .finance-cost-row.is-priority em {
+  color: var(--day-accent) !important;
+}
+
+.presentation-frame.theme-day .finance-slide .finance-cost-track,
+.presentation-frame.theme-day .finance-slide .finance-growth-bars {
+  background: rgba(148, 163, 184, 0.18) !important;
+}
+
+.presentation-frame.theme-day .finance-slide .finance-cost-fill,
+.presentation-frame.theme-day .finance-slide .finance-growth-bar {
+  background: linear-gradient(90deg, #16a34a, #22c55e) !important;
+}
+
+.presentation-frame.theme-day .gantt-board {
+  color: var(--day-text) !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f2eee6 100%) !important;
+}
+
+.presentation-frame.theme-day .gantt-board .gantt-dev-focus::-webkit-scrollbar-track {
+  background: rgba(148, 163, 184, 0.14) !important;
+}
+
+.presentation-frame.theme-day .gantt-board .gantt-dev-focus::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.28) !important;
+}
+
+.presentation-frame.theme-day .gantt-board [style*='rgba(6,15,10,0.90)'],
+.presentation-frame.theme-day .gantt-board [style*='rgba(4,16,10,0.98)'],
+.presentation-frame.theme-day .gantt-board [style*='rgba(5,18,10,0.96)'],
+.presentation-frame.theme-day .gantt-board [style*='rgba(6,15,10,0.90)'] {
+  background: var(--day-surface) !important;
+  border-color: var(--day-border) !important;
+}
+
+.presentation-frame.theme-day .gantt-board .gantt-section-label,
+.presentation-frame.theme-day .gantt-board .gantt-legend-label,
+.presentation-frame.theme-day .gantt-board .gantt-month,
+.presentation-frame.theme-day .gantt-board .gantt-phase-title,
+.presentation-frame.theme-day .gantt-board .gantt-task-line,
+.presentation-frame.theme-day .gantt-board .gantt-bar-title,
+.presentation-frame.theme-day .gantt-board .gantt-bar-short,
+.presentation-frame.theme-day .gantt-board .gantt-interruption-title,
+.presentation-frame.theme-day .gantt-board .gantt-interruption-copy,
+.presentation-frame.theme-day .gantt-board .gantt-course-date,
+.presentation-frame.theme-day .gantt-board .gantt-course-title,
+.presentation-frame.theme-day .gantt-board .gantt-course-action {
+  color: #334155 !important;
+}
+
+.presentation-frame.theme-day .gantt-board .gantt-dev-hero::after,
+.presentation-frame.theme-day .gantt-board .gantt-architecture-flow::before,
+.presentation-frame.theme-day .gantt-board .gantt-dev-orbit span {
+  opacity: 0.1 !important;
+}
+
+.presentation-frame.theme-day .gantt-board .gantt-dev-hero-pill,
+.presentation-frame.theme-day .gantt-board .gantt-dev-pill,
+.presentation-frame.theme-day .gantt-board .gantt-diagram-button,
+.presentation-frame.theme-day .gantt-board .gantt-lightbox-control,
+.presentation-frame.theme-day .gantt-board .gantt-lightbox-reset {
+  background: var(--day-surface-strong) !important;
+  color: var(--day-accent) !important;
+  border-color: rgba(15, 118, 110, 0.22) !important;
+}
+
+.presentation-frame.theme-day .gantt-board .gantt-dev-card,
+.presentation-frame.theme-day .gantt-board .gantt-ai-workflow,
+.presentation-frame.theme-day .gantt-board .gantt-capability-card,
+.presentation-frame.theme-day .gantt-board .gantt-architecture-node {
+  color: #172033 !important;
+}
+
+.presentation-frame.theme-day .glass-panel,
+.presentation-frame.theme-day .glass-panel--subtle,
+.presentation-frame.theme-day .glass-panel--mint,
+.presentation-frame.theme-day .glass-panel--gold,
+.presentation-frame.theme-day .asset-plate,
+.presentation-frame.theme-day .card-item {
+  border-color: var(--day-border);
+  box-shadow: 0 16px 44px rgba(15, 23, 42, 0.08);
+}
+
+.presentation-frame.theme-day .eyebrow-chip {
+  border-color: rgba(15, 118, 110, 0.2);
+  background: var(--day-accent-soft);
+  color: var(--day-accent);
+}
+
+.presentation-frame.theme-day .text-safarii-ivory {
+  color: var(--day-text) !important;
+}
+
+.presentation-frame.theme-day .text-safarii-smoke {
+  color: var(--day-muted) !important;
+}
+
+.presentation-frame.theme-day .border-white\/\[0\.07\],
+.presentation-frame.theme-day .border-white\/\[0\.08\],
+.presentation-frame.theme-day .border-white\/\[0\.09\] {
+  border-color: var(--day-border) !important;
+}
+
+.presentation-frame.theme-day .bg-black\/30,
+.presentation-frame.theme-day .bg-black\/40,
+.presentation-frame.theme-day .bg-black\/50,
+.presentation-frame.theme-day .bg-black\/60 {
+  background-color: rgba(255, 255, 255, 0.82) !important;
+}
+
+.presentation-frame.theme-day .shadow-keynote,
+.presentation-frame.theme-day .shadow-spatial {
+  box-shadow: 0 14px 42px rgba(15, 23, 42, 0.12) !important;
 }
 
 @media (min-width: 768px) {
+  :root {
+    --nav-h: 56px;
+  }
+
   .presentation-main--framed {
-    padding: 5.25rem 1.25rem 1.25rem;
+    padding: calc(var(--nav-h) + 1rem) 1rem 1rem;
   }
 
   .presentation-main--immersive {
-    padding: 0.9rem;
+    padding: 0.6rem;
   }
 }
 
 @media (min-width: 1024px) {
   .presentation-main--framed {
-    padding: 5.7rem 2rem 1.4rem;
+    padding: calc(var(--nav-h) + 1.25rem) 1.5rem 1.25rem;
   }
 
   .presentation-main--immersive {
-    padding: 1rem 1.1rem;
+    padding: 0.75rem 0.9rem;
   }
 
   .presentation-stage--framed {
-    width: min(100%, calc((100vh - 6.9rem) * 16 / 9), 1520px);
+    width: min(100%, calc((100vh - var(--nav-h) - 2.75rem) * 16 / 9), 1580px);
   }
 }
 
 @media (min-width: 1280px) {
   .presentation-main--framed {
-    padding: 6.3rem 3.5rem 1.8rem;
+    padding: calc(var(--nav-h) + 1.5rem) 3rem 1.5rem;
   }
 
   .presentation-main--immersive {
-    padding: 1rem 1.25rem;
+    padding: 0.75rem 1rem;
   }
 
   .presentation-stage--framed {
-    width: min(100%, calc((100vh - 7.8rem) * 16 / 9), 1540px);
+    width: min(100%, calc((100vh - var(--nav-h) - 3.25rem) * 16 / 9), 1600px);
   }
 }

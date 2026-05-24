@@ -1,37 +1,29 @@
 {
-  "chipLabel": "منصة سفر ذكية",
-  "points": [
-    { "label": "نقطة انطلاق", "position": "right-8 top-8" },
-    { "label": "عرض موثوق", "position": "right-24 top-24" },
-    { "label": "حجز مؤكد", "position": "left-10 bottom-10" }
+  "eyebrow": "مشروع تخرج · SaaS Mobility Platform",
+  "impactTagline": "Smart Mobility SaaS Platform · +500K Daily Mobility Potential",
+  "heroLine1": "سفري",
+  "heroLine2": "مستقبل النقل البري الجزائري",
+  "heroSubtitle": "منصة رقمية ذكية لتسيير النقل",
+  "defenseLabel": "فريق المشروع",
+  "teamLabel": "أعضاء الفريق",
+  "teamMembers": [
+    "عثامنية اسماعيل",
+    "بولبدة الياس",
+    "بن تريعة علي",
+    "قسم الله نعيم",
+    "بوضياف ضياء الدين"
   ],
-  "bottomStats": {
-    "experienceLabel": "التجربة",
-    "experienceValue": "رحلة قرار واضحة",
-    "impactLabel": "الأثر",
-    "impactValue": "ثقة وحجز أسرع"
-  },
-  "sectionTitle": {
-    "eyebrow": "مناقشة مشروع سفري",
-    "kicker": "منصة رقمية لتنظيم النقل البري وحجز الرحلات، بواجهة عربية واضحة وتجربة مناسبة للمسافر والوكالة.",
-    "title": "Safarii يحوّل رحلة البحث والحجز إلى تجربة أكثر وضوحًا وثقة"
-  },
-  "cards": {
-    "projectTitleLabel": "عنوان المشروع",
-    "projectTitle": "منصة رقمية لتنظيم النقل البري وحجز الرحلات",
-    "brandLabel": "الاسم التجاري",
-    "brandName": "Safarii",
-    "teamLabel": "أعضاء الفريق",
-    "teamMembers": [
-      "عثامنية اسماعيل",
-      "بولبدة الياس",
-      "بن تريعة علي",
-      "قسم الله نعيم",
-      "بوضياف ضياء الدين"
-    ],
-    "supervisorsLabel": "المشرفون",
-    "supervisors": ["قسم الله نور الدين", "بخوش عمارة"],
-    "identityLabel": "هوية العرض",
-    "identityText": "عرض دفاع أكاديمي بمساحة منظمة، جاهز للشاشة الكبيرة والبروجكتور."
-  }
+  "supervisorsLabel": "المشرفون",
+  "supervisors": ["قسم الله نور الدين", "بخوش عمارة"],
+  "defenseDate": "مايو 2025",
+  "university": "جامعة محمد الشريف مساعدية — سوق أهراس",
+  "specialty": "هندسة الأنظمة المعلوماتية",
+  "projectTitle": "منصة رقمية لتنظيم النقل البري وحجز الرحلات",
+  "tags": [
+    "SaaS Multi-tenant",
+    "user app",
+    "driver app",
+    "company panel",
+    "superadmin panel"
+  ]
 }

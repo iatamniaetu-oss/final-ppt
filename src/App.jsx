@@ -2,61 +2,88 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import TopNav from './components/TopNav'
 import ProgressRail from './components/ProgressRail'
+import PresenterMode from './components/PresenterMode'
 import { slides } from './data/slides'
+import { ThemeModeContext } from './themeMode'
 import './App.css'
 
+/* ── Cinematic clip-path curtain transition ───────────────────────
+   Direction +1  (forward):  new slide rises from below via clip-path
+   Direction -1  (backward): new slide descends from above
+   Combines clip-path reveal with subtle scale + opacity for depth
+──────────────────────────────────────────────────────────────────── */
 const slideVariants = {
   enter: (direction) => ({
     opacity: 0,
-    x: direction > 0 ? 56 : -56,
-    scale: 0.985,
-    filter: 'blur(10px)',
+    scale: 0.97,
+    clipPath:
+      direction > 0
+        ? 'inset(4% 0% 4% 0% round 16px)'
+        : 'inset(4% 0% 4% 0% round 16px)',
+    filter: 'blur(6px) brightness(0.7)',
+    y: direction > 0 ? 24 : -24,
   }),
   center: {
     opacity: 1,
-    x: 0,
     scale: 1,
-    filter: 'blur(0px)',
+    clipPath: 'inset(0% 0% 0% 0% round 0px)',
+    filter: 'blur(0px) brightness(1)',
+    y: 0,
   },
   exit: (direction) => ({
     opacity: 0,
-    x: direction > 0 ? -40 : 40,
-    scale: 0.99,
-    filter: 'blur(8px)',
+    scale: 1.015,
+    clipPath:
+      direction > 0
+        ? 'inset(0% 0% 8% 0% round 12px)'
+        : 'inset(8% 0% 0% 0% round 12px)',
+    filter: 'blur(8px) brightness(1.15)',
+    y: direction > 0 ? -18 : 18,
   }),
 }
+
+const transitionConfig = {
+  duration: 0.52,
+  ease: [0.16, 1, 0.3, 1], // custom spring-like cubic
+}
+
+/* ──────────────────────────────────────────────────────────────── */
 
 function App() {
   const [[activeIndex, direction], setSlide] = useState([0, 0])
   const [navVisible, setNavVisible] = useState(true)
+  const [presenterOpen, setPresenterOpen] = useState(false)
+  const [themeMode, setThemeMode] = useState(() => {
+    if (typeof window === 'undefined') return 'night'
+    return window.localStorage.getItem('presentation-theme') ?? 'night'
+  })
+  const isDayMode = themeMode === 'day'
+
   const activeSlide = slides[activeIndex]
   const SlideComponent = activeSlide.component
 
   const goToSlide = useCallback((nextIndex) => {
     setSlide(([currentIndex]) => {
-      const clampedIndex = Math.min(Math.max(nextIndex, 0), slides.length - 1)
-      if (clampedIndex === currentIndex) {
-        return [currentIndex, 0]
-      }
-
-      return [clampedIndex, clampedIndex > currentIndex ? 1 : -1]
+      const clamped = Math.min(Math.max(nextIndex, 0), slides.length - 1)
+      if (clamped === currentIndex) return [currentIndex, 0]
+      return [clamped, clamped > currentIndex ? 1 : -1]
     })
   }, [])
 
   const goNext = useCallback(() => {
-    setSlide(([currentIndex]) => [Math.min(currentIndex + 1, slides.length - 1), 1])
+    setSlide(([i]) => [Math.min(i + 1, slides.length - 1), 1])
   }, [])
 
   const goPrevious = useCallback(() => {
-    setSlide(([currentIndex]) => [Math.max(currentIndex - 1, 0), -1])
+    setSlide(([i]) => [Math.max(i - 1, 0), -1])
   }, [])
 
   const resetPresentation = useCallback(() => {
-    setSlide(([currentIndex]) => [0, currentIndex === 0 ? 0 : -1])
+    setSlide(([i]) => [0, i === 0 ? 0 : -1])
   }, [])
 
   const toggleNavigationUi = useCallback(() => {
-    setNavVisible((visible) => !visible)
+    setNavVisible((v) => !v)
   }, [])
 
   const toggleFullscreen = useCallback(async () => {
@@ -64,36 +91,38 @@ function App() {
       await document.documentElement.requestFullscreen?.()
       return
     }
-
     await document.exitFullscreen?.()
   }, [])
 
+  const togglePresenter = useCallback(() => {
+    setPresenterOpen((v) => !v)
+  }, [])
+
+  const toggleTheme = useCallback(() => {
+    setThemeMode((mode) => (mode === 'day' ? 'night' : 'day'))
+  }, [])
+
   useEffect(() => {
-    const handleKeyDown = (event) => {
-      if (event.key === 'ArrowRight') {
-        goNext()
-      }
+    window.localStorage.setItem('presentation-theme', themeMode)
+  }, [themeMode])
 
-      if (event.key === 'ArrowLeft') {
-        goPrevious()
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (presenterOpen && (e.key === 'Escape' || e.key === 'p' || e.key === 'P')) {
+        setPresenterOpen(false)
+        return
       }
-
-      if (event.key === 'h' || event.key === 'H') {
-        toggleNavigationUi()
-      }
-
-      if (event.key === 'r' || event.key === 'R') {
-        resetPresentation()
-      }
-
-      if (event.key === 'f' || event.key === 'F') {
-        void toggleFullscreen()
-      }
+      if (e.key === 'ArrowRight') goNext()
+      if (e.key === 'ArrowLeft') goPrevious()
+      if (e.key === 'h' || e.key === 'H') toggleNavigationUi()
+      if (e.key === 'r' || e.key === 'R') resetPresentation()
+      if (e.key === 'f' || e.key === 'F') void toggleFullscreen()
+      if (e.key === 'p' || e.key === 'P') togglePresenter()
+      if (e.key === 'u' || e.key === 'U') toggleTheme()
     }
-
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [goNext, goPrevious, resetPresentation, toggleFullscreen, toggleNavigationUi])
+  }, [goNext, goPrevious, presenterOpen, resetPresentation, toggleFullscreen, toggleNavigationUi, togglePresenter, toggleTheme])
 
   const progress = useMemo(
     () => Math.round(((activeIndex + 1) / slides.length) * 100),
@@ -101,15 +130,30 @@ function App() {
   )
 
   return (
-    <div className="presentation-frame cinematic-shell relative h-screen w-screen overflow-hidden" dir="rtl">
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(0deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:80px_80px] opacity-20" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-black/50 to-transparent" />
+    <ThemeModeContext.Provider value={themeMode}>
+    <div className={`presentation-frame cinematic-shell ${isDayMode ? 'theme-day' : 'theme-night'} relative h-screen w-screen overflow-hidden`} dir="rtl">
+      {/* Subtle grid overlay */}
+      <div
+        className={`pointer-events-none absolute inset-0 bg-[size:80px_80px] ${isDayMode ? 'bg-[linear-gradient(90deg,rgba(64,96,80,0.06)_1px,transparent_1px),linear-gradient(0deg,rgba(64,96,80,0.05)_1px,transparent_1px)] opacity-35' : 'bg-[linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(0deg,rgba(255,255,255,0.035)_1px,transparent_1px)] opacity-20'}`}
+      />
+      <div className={`pointer-events-none absolute inset-x-0 bottom-0 h-48 ${isDayMode ? 'bg-gradient-to-t from-[#e8ece5]/80 to-transparent' : 'bg-gradient-to-t from-black/50 to-transparent'}`} />
+
+      {/* Presenter mode overlay */}
+      <PresenterMode
+        active={presenterOpen}
+        activeIndex={activeIndex}
+        slides={slides}
+        themeMode={themeMode}
+        onClose={() => setPresenterOpen(false)}
+      />
 
       <TopNav
         currentIndex={activeIndex}
         navVisible={navVisible}
         progress={progress}
         section={activeSlide.section}
+        themeMode={themeMode}
+        onToggleTheme={toggleTheme}
         slideCount={slides.length}
         title={activeSlide.title}
       />
@@ -118,12 +162,14 @@ function App() {
         className={[
           'presentation-main relative z-10 flex h-full items-center',
           navVisible ? 'presentation-main--framed' : 'presentation-main--immersive',
+          isDayMode ? 'presentation-main--day' : 'presentation-main--night',
         ].join(' ')}
       >
         <div
           className={[
             'presentation-stage mx-auto',
             navVisible ? 'presentation-stage--framed' : 'presentation-stage--immersive',
+            isDayMode ? 'presentation-stage--day' : 'presentation-stage--night',
           ].join(' ')}
         >
           <AnimatePresence custom={direction} initial={false} mode="wait">
@@ -134,10 +180,7 @@ function App() {
               custom={direction}
               exit="exit"
               initial="enter"
-              transition={{
-                duration: 0.42,
-                ease: [0.22, 1, 0.36, 1],
-              }}
+              transition={transitionConfig}
               variants={slideVariants}
             >
               <SlideComponent />
@@ -150,9 +193,12 @@ function App() {
         activeIndex={activeIndex}
         navVisible={navVisible}
         onSelect={goToSlide}
+        themeMode={themeMode}
         slides={slides}
       />
+
     </div>
+    </ThemeModeContext.Provider>
   )
 }
 

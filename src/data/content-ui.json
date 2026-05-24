@@ -2,8 +2,8 @@
   "topNav": {
     "brandName": "Safarii",
     "tagline": "STARTUP DEFENSE",
-    "progressSuffix": "% progress",
-    "shortcutsHint": "F ملء الشاشة · H إخفاء الواجهة · R البداية"
+    "progressSuffix": "%",
+    "shortcutsHint": "F · H · R"
   },
   "progressRail": {
     "gotoAriaLabelTemplate": "انتقل إلى {title}"

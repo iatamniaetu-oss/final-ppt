@@ -1,0 +1,61 @@
+{
+  "header": {
+    "eyebrow": "05 · تحليل المنافسة",
+    "title": "السوق بدأ الرقمنة… لكنه مازال غير موحّد",
+    "subtitle": "SAFARII ليس مجرد Booking App — بل Smart Transport SaaS Ecosystem"
+  },
+  "competitors": [
+    {
+      "type": "direct",
+      "typeLabel": "منافس مباشر",
+      "name": "محطتي / SOGRAL",
+      "color": "rgba(251,191,36,0.12)",
+      "border": "rgba(251,191,36,0.28)",
+      "accent": "#fbbf24",
+      "strengths": ["الحجز الإلكتروني", "الرحلات والمواعيد", "الدفع الإلكتروني"],
+      "gap": "لا يربط السائق والشركة في نظام موحد"
+    },
+    {
+      "type": "indirect",
+      "typeLabel": "منافس غير مباشر",
+      "name": "Facebook · WhatsApp · Yassir",
+      "color": "rgba(96,165,250,0.09)",
+      "border": "rgba(96,165,250,0.22)",
+      "accent": "#60a5fa",
+      "strengths": ["سهولة الوصول", "انتشار واسع", "مجاني"],
+      "gap": "لا حجز رسمي، لا تتبع، لا تسيير"
+    },
+    {
+      "type": "traditional",
+      "typeLabel": "النظام التقليدي",
+      "name": "الوكالات والمحطات",
+      "color": "rgba(239,68,68,0.08)",
+      "border": "rgba(239,68,68,0.20)",
+      "accent": "#f87171",
+      "strengths": ["ثقة المسافر", "انتشار وطني"],
+      "gap": "لا رقمنة، لا بيانات، لا مرونة"
+    }
+  ],
+  "comparison": {
+    "features": [
+      "الحجز الرقمي",
+      "تتبع لحظي GPS",
+      "Driver App",
+      "Company Dashboard",
+      "AI Analytics",
+      "Multi-company",
+      "SaaS Platform"
+    ],
+    "competitors": ["محطتي", "Facebook", "التقليدي"],
+    "matrix": [
+      [true,  false, false],
+      [false, false, false],
+      [false, false, false],
+      [false, false, false],
+      [false, false, false],
+      [false, false, false],
+      [false, false, false]
+    ]
+  },
+  "positioning": "الحلول الحالية تمثّل بداية جيدة للرقمنة — لكن السوق مازال يحتاج منصة ذكية موحّدة تربط جميع الأطراف"
+}

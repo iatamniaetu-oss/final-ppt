@@ -1,12 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900;1000&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-    color: #f4f1e8;
-    background: #020604;
+    font-family: 'Cairo', 'Inter', 'Segoe UI', system-ui, sans-serif;
+    color: #f0ede4;
+    background: #020804;
     line-height: 1.55;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
@@ -24,9 +26,15 @@
     margin: 0;
     overflow: hidden;
     background:
-      radial-gradient(circle at top left, rgba(120, 245, 189, 0.08), transparent 26%),
-      radial-gradient(circle at top right, rgba(216, 179, 92, 0.08), transparent 24%),
-      linear-gradient(135deg, #020604 0%, #05100d 46%, #071711 100%);
+      radial-gradient(ellipse at 50% 110%, rgba(120, 245, 189, 0.07) 0%, transparent 55%),
+      linear-gradient(160deg, #020804 0%, #061410 55%, #020804 100%);
+  }
+
+  body:has(.theme-day) {
+    color: #0f172a;
+    background:
+      radial-gradient(ellipse at 50% 120%, rgba(15, 118, 110, 0.08) 0%, transparent 52%),
+      linear-gradient(160deg, #fbfaf7 0%, #f2eee6 56%, #fbfaf7 100%);
   }
 
   button,
@@ -66,70 +74,1141 @@
   }
 
   ::selection {
-    color: #020604;
+    color: #020804;
     background: #78f5bd;
+  }
+
+  body:has(.theme-day) ::selection {
+    color: #0f172a;
+    background: rgba(15, 118, 110, 0.24);
   }
 }
 
+/* Presentation readability pass: prevent ultra-small UI labels on projector screens. */
+:where(.deck-slide, .gantt-board) {
+  font-feature-settings: 'kern' 1, 'liga' 1;
+}
+
+:where(.deck-slide, .gantt-board) :where(p, span, button, h1, h2, h3) {
+  text-rendering: optimizeLegibility;
+}
+
+:where(.deck-slide, .gantt-board) .text-\[0\.32rem\],
+:where(.deck-slide, .gantt-board) .text-\[0\.34rem\],
+:where(.deck-slide, .gantt-board) .text-\[0\.38rem\],
+:where(.deck-slide, .gantt-board) .text-\[0\.40rem\],
+:where(.deck-slide, .gantt-board) .text-\[0\.42rem\],
+:where(.deck-slide, .gantt-board) .text-\[0\.44rem\] {
+  font-size: 0.5rem !important;
+  line-height: 1.35 !important;
+}
+
+:where(.deck-slide, .gantt-board) .text-\[0\.46rem\],
+:where(.deck-slide, .gantt-board) .text-\[0\.48rem\],
+:where(.deck-slide, .gantt-board) .text-\[0\.5rem\],
+:where(.deck-slide, .gantt-board) .text-\[0\.52rem\] {
+  font-size: 0.58rem !important;
+  line-height: 1.4 !important;
+}
+
+:where(.deck-slide, .gantt-board) .text-\[0\.54rem\],
+:where(.deck-slide, .gantt-board) .text-\[0\.56rem\],
+:where(.deck-slide, .gantt-board) .text-\[0\.58rem\],
+:where(.deck-slide, .gantt-board) .text-\[0\.6rem\] {
+  font-size: 0.64rem !important;
+  line-height: 1.45 !important;
+}
+
+.cover-slide .arabic {
+  line-height: 1.38;
+}
+
+.cover-slide header .arabic,
+.cover-slide footer .arabic {
+  line-height: 1.22;
+}
+
+.cover-slide .cover-footer-row {
+  height: 3rem;
+  gap: 0.45rem;
+}
+
+.cover-slide footer {
+  min-height: 3rem;
+}
+
+.cover-slide footer .flex-wrap {
+  row-gap: 0.1rem;
+}
+
+.cover-slide footer .arabic {
+  font-size: 0.66rem !important;
+  white-space: nowrap;
+}
+
+.cover-slide footer .text-\[0\.48rem\] {
+  font-size: 0.5rem !important;
+}
+
+.cover-slide footer .text-\[0\.68rem\] {
+  font-size: 0.62rem !important;
+}
+
 @layer components {
+  /* ─── Cinematic shell ─── */
   .cinematic-shell {
-    @apply min-h-screen bg-safarii-stage text-safarii-ivory;
+    @apply min-h-screen text-safarii-ivory;
+    background: var(--shell-bg, #020804);
   }
 
-  .cinematic-panel {
-    @apply border border-white/10 bg-white/[0.07] shadow-emerald backdrop-blur-xl;
-  }
-
+  /* ─── Slide container (keynote frame) ─── */
   .deck-slide {
-    @apply relative h-full overflow-hidden rounded-[1.75rem] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02))] px-5 py-5 shadow-emerald backdrop-blur-2xl lg:px-7 lg:py-7 xl:rounded-[2rem] xl:px-12 xl:py-10;
-  }
-
-  .deck-slide::before {
-    content: '';
-    position: absolute;
-    inset: 0;
+    @apply relative h-full overflow-hidden rounded-[1.5rem] border border-white/[0.07];
+    font-family: 'Cairo', 'Inter', 'Segoe UI', system-ui, sans-serif;
     background:
-      radial-gradient(circle at 12% 18%, rgba(120, 245, 189, 0.12), transparent 22%),
-      radial-gradient(circle at 84% 12%, rgba(216, 179, 92, 0.1), transparent 20%);
-    pointer-events: none;
+      radial-gradient(ellipse at 50% -30%, rgba(120, 245, 189, 0.06) 0%, transparent 55%),
+      linear-gradient(180deg, rgba(6, 20, 16, 0.96) 0%, rgba(3, 11, 5, 0.99) 100%);
   }
 
+  /* ─── Content grid inside a slide ─── */
   .deck-grid {
-    @apply relative z-10 grid h-full min-h-0 gap-3 lg:gap-4 xl:gap-8;
+    @apply relative z-10 grid h-full min-h-0;
   }
 
+  /* ─── Glass panel (light) ─── */
+  .glass-panel {
+    @apply relative overflow-hidden rounded-2xl border border-white/[0.09] backdrop-blur-2xl;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.04) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 16px 48px rgba(0, 0, 0, 0.22);
+  }
+
+  /* ─── Glass panel (subtle / darker) ─── */
+  .glass-panel--subtle {
+    @apply relative overflow-hidden rounded-2xl border border-white/[0.06] backdrop-blur-xl;
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  /* ─── Glass panel with mint accent ─── */
+  .glass-panel--mint {
+    @apply relative overflow-hidden rounded-2xl border backdrop-blur-xl;
+    border-color: rgba(120, 245, 189, 0.18);
+    background: linear-gradient(160deg, rgba(120, 245, 189, 0.08) 0%, rgba(120, 245, 189, 0.03) 100%);
+  }
+
+  /* ─── Glass panel with gold accent ─── */
+  .glass-panel--gold {
+    @apply relative overflow-hidden rounded-2xl border backdrop-blur-xl;
+    border-color: rgba(216, 179, 92, 0.18);
+    background: linear-gradient(160deg, rgba(216, 179, 92, 0.08) 0%, rgba(216, 179, 92, 0.03) 100%);
+  }
+
+  /* ─── Eyebrow chip ─── */
   .eyebrow-chip {
-    @apply inline-flex w-fit items-center rounded-full border border-safarii-mint/20 bg-safarii-mint/10 px-3 py-1.5 text-xs font-semibold text-safarii-mint/90 lg:px-4 lg:py-2 lg:text-sm;
+    @apply inline-flex w-fit items-center gap-2 rounded-full border border-safarii-mint/25 bg-safarii-mint/[0.09] px-3 py-1 text-xs font-medium text-safarii-mint/90;
+    font-family: 'Cairo', 'Inter', 'Segoe UI', system-ui, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
   }
 
-  .soft-grid {
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-    background-size: 44px 44px;
+  /* ─── Arabic text class ─── */
+  .arabic {
+    font-family: 'Cairo', 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+    line-height: 1.62;
+    font-weight: 650;
   }
 
-  .rtl-mix {
-    unicode-bidi: plaintext;
-  }
-
+  /* ─── LTR inline (brand names inside RTL context) ─── */
   .ltr-inline {
     direction: ltr;
     unicode-bidi: embed;
     display: inline-block;
   }
 
-  .asset-plate {
-    @apply relative overflow-hidden rounded-[1.3rem] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.025))];
+  .rtl-mix {
+    unicode-bidi: plaintext;
   }
 
-  .asset-plate::before {
-    content: '';
+  /* ─── Soft grid overlay ─── */
+  .soft-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 52px 52px;
+  }
+
+  /* ─── Asset plate (image/media holder) ─── */
+  .asset-plate {
+    @apply relative overflow-hidden rounded-2xl border border-white/[0.08];
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+  }
+
+  /* ─── Card item (inner card inside glass panel) ─── */
+  .card-item {
+    @apply rounded-xl border border-white/[0.07] bg-white/[0.04] p-4;
+  }
+
+  /* ─── Accent line (left vertical line for list items) ─── */
+  .accent-line-mint {
+    @apply border-r-2 border-safarii-mint/50;
+    padding-right: 0.875rem;
+  }
+
+  .accent-line-gold {
+    @apply border-r-2 border-safarii-gold/50;
+    padding-right: 0.875rem;
+  }
+
+  /* ─── Keynote section label ─── */
+  .section-label {
+    @apply text-xs font-medium tracking-[0.22em] uppercase text-safarii-mint/70;
+  }
+
+  .gantt-board {
+    font-family: 'Cairo', 'Inter', 'Segoe UI', system-ui, sans-serif;
+    text-rendering: geometricPrecision;
+  }
+
+  .gantt-board .font-mono {
+    font-family: 'Cairo', 'Inter', 'Segoe UI', system-ui, sans-serif !important;
+    letter-spacing: 0.02em;
+  }
+
+  .gantt-board .arabic {
+    font-family: 'Cairo', 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+    line-height: 1.38;
+  }
+
+  .gantt-section-label,
+  .gantt-legend-label,
+  .gantt-month {
+    color: rgba(240, 237, 228, 0.68);
+    font-size: 0.48rem;
+  }
+
+  .gantt-legend-label {
+    color: rgba(240, 237, 228, 0.58);
+    white-space: nowrap;
+  }
+
+  .gantt-phase-title {
+    color: rgba(255, 255, 255, 0.96);
+    font-size: 0.64rem;
+    letter-spacing: 0.01em;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+  }
+
+  .gantt-task-line {
+    color: rgba(240, 237, 228, 0.74);
+    font-size: 0.55rem;
+    font-weight: 600;
+  }
+
+  .gantt-bar-title {
+    color: rgba(255, 255, 255, 0.98);
+    font-size: 0.66rem;
+    letter-spacing: 0.01em;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.72);
+    white-space: nowrap;
+  }
+
+  .gantt-bar-short {
+    color: rgba(255, 255, 255, 0.96) !important;
+    font-size: 0.52rem;
+    letter-spacing: 0.01em;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .gantt-interruption-title {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.55rem;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.75);
+  }
+
+  .gantt-interruption-copy {
+    color: rgba(255, 255, 255, 0.58);
+    font-size: 0.42rem;
+  }
+
+  .gantt-course-date {
+    color: rgba(251, 191, 36, 0.98);
+    font-size: 0.6rem;
+  }
+
+  .gantt-course-title {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.58rem;
+    font-weight: 700;
+  }
+
+  .gantt-course-action {
+    color: rgba(120, 245, 189, 0.56);
+    font-size: 0.4rem;
+    font-weight: 700;
+  }
+
+  .gantt-diagram-button {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .gantt-diagram-button:focus-visible {
+    outline: 2px solid rgba(120, 245, 189, 0.85);
+    outline-offset: 2px;
+  }
+
+  .gantt-lightbox-viewport {
+    touch-action: none;
+  }
+
+  .gantt-lightbox-control,
+  .gantt-lightbox-reset {
+    border: 1px solid rgba(120, 245, 189, 0.28);
+    background: rgba(120, 245, 189, 0.08);
+    color: rgba(240, 237, 228, 0.9);
+    font-weight: 800;
+    transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  .gantt-lightbox-control {
+    display: grid;
+    width: 1.75rem;
+    height: 1.75rem;
+    place-items: center;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    line-height: 1;
+  }
+
+  .gantt-lightbox-reset {
+    height: 1.75rem;
+    border-radius: 999px;
+    padding: 0 0.65rem;
+    font-size: 0.56rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .gantt-lightbox-control:hover,
+  .gantt-lightbox-reset:hover {
+    border-color: rgba(120, 245, 189, 0.65);
+    background: rgba(120, 245, 189, 0.16);
+    color: #78f5bd;
+  }
+
+  .gantt-dev-focus {
+    background:
+      radial-gradient(circle at 28% 12%, rgba(120, 245, 189, 0.17), transparent 30%),
+      radial-gradient(circle at 83% 34%, rgba(52, 211, 153, 0.09), transparent 28%),
+      linear-gradient(145deg, rgba(4, 18, 12, 0.99), rgba(2, 8, 5, 0.995));
+    scrollbar-color: rgba(120, 245, 189, 0.45) rgba(255, 255, 255, 0.06);
+    scrollbar-width: thin;
+  }
+
+  .gantt-dev-focus::-webkit-scrollbar { width: 8px; }
+  .gantt-dev-focus::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.06); }
+  .gantt-dev-focus::-webkit-scrollbar-thumb {
+    background: rgba(120, 245, 189, 0.42);
+    border-radius: 999px;
+  }
+
+  .gantt-dev-topology,
+  .gantt-dev-grid-overlay {
     position: absolute;
     inset: 0;
-    background:
-      radial-gradient(circle at top, rgba(120, 245, 189, 0.14), transparent 36%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
     pointer-events: none;
+  }
+
+  .gantt-dev-topology {
+    opacity: 0.42;
+    background:
+      linear-gradient(120deg, transparent 12%, rgba(120, 245, 189, 0.14) 12.2%, transparent 12.5%),
+      linear-gradient(25deg, transparent 44%, rgba(120, 245, 189, 0.12) 44.2%, transparent 44.5%),
+      linear-gradient(150deg, transparent 68%, rgba(216, 179, 92, 0.09) 68.2%, transparent 68.55%);
+    animation: topologyDrift 12s ease-in-out infinite alternate;
+  }
+
+  .gantt-dev-grid-overlay {
+    opacity: 0.18;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    background-size: 54px 54px;
+  }
+
+  .gantt-dev-hero,
+  .gantt-ai-workflow,
+  .gantt-dev-card,
+  .gantt-capability-card {
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.028));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 24px 70px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(18px);
+  }
+
+  .gantt-dev-hero {
+    min-height: 22rem;
+    border-color: rgba(120, 245, 189, 0.22);
+    border-radius: 22px;
+    padding: 1.35rem;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 72% 20%, rgba(120, 245, 189, 0.20), transparent 28%),
+      linear-gradient(150deg, rgba(16, 185, 129, 0.16), rgba(255, 255, 255, 0.035) 45%, rgba(255, 255, 255, 0.018));
+  }
+
+  .gantt-dev-hero::after {
+    content: '';
+    position: absolute;
+    inset: auto -10% -20% 18%;
+    height: 44%;
+    background: radial-gradient(ellipse, rgba(120, 245, 189, 0.18), transparent 62%);
+    filter: blur(18px);
+    animation: dataPulse 4.8s ease-in-out infinite;
+  }
+
+  .gantt-dev-kicker,
+  .gantt-dev-card-title {
+    color: rgba(120, 245, 189, 0.88);
+    font-size: 0.62rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .gantt-dev-orbit {
+    position: relative;
+    width: 4.6rem;
+    height: 4.6rem;
+    border-radius: 999px;
+    border: 1px solid rgba(120, 245, 189, 0.22);
+    background: radial-gradient(circle, rgba(120, 245, 189, 0.22), rgba(120, 245, 189, 0.04) 42%, transparent 64%);
+  }
+
+  .gantt-dev-orbit span {
+    position: absolute;
+    width: 0.42rem;
+    height: 0.42rem;
+    border-radius: 999px;
+    background: #78f5bd;
+    box-shadow: 0 0 18px rgba(120, 245, 189, 0.7);
+    animation: orbitPulse 2.6s ease-in-out infinite;
+  }
+
+  .gantt-dev-orbit span:nth-child(1) { left: 12%; top: 28%; }
+  .gantt-dev-orbit span:nth-child(2) { right: 18%; top: 18%; animation-delay: 0.35s; }
+  .gantt-dev-orbit span:nth-child(3) { left: 48%; bottom: 12%; animation-delay: 0.7s; }
+
+  .gantt-architecture-flow {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.42rem;
+    max-width: 34rem;
+  }
+
+  .gantt-architecture-flow::before {
+    content: '';
+    position: absolute;
+    left: 1.05rem;
+    top: 1.2rem;
+    bottom: 1.2rem;
+    width: 1px;
+    background: linear-gradient(rgba(120, 245, 189, 0), rgba(120, 245, 189, 0.65), rgba(120, 245, 189, 0));
+    box-shadow: 0 0 18px rgba(120, 245, 189, 0.28);
+  }
+
+  .gantt-architecture-node {
+    position: relative;
+    margin-left: 2.1rem;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 12px;
+    padding: 0.48rem 0.68rem;
+    background: rgba(3, 14, 9, 0.72);
+  }
+
+  .gantt-architecture-node::before {
+    content: '';
+    position: absolute;
+    left: -1.42rem;
+    top: 1rem;
+    width: 0.58rem;
+    height: 0.58rem;
+    border-radius: 999px;
+    background: #78f5bd;
+    box-shadow: 0 0 16px rgba(120, 245, 189, 0.62);
+  }
+
+  .gantt-architecture-node.is-core {
+    border-color: rgba(120, 245, 189, 0.42);
+    background: linear-gradient(120deg, rgba(120, 245, 189, 0.14), rgba(3, 14, 9, 0.76));
+  }
+
+  .gantt-architecture-node p {
+    color: rgba(255, 255, 255, 0.94);
+    font-size: 0.76rem;
+    font-weight: 900;
+  }
+
+  .gantt-architecture-node span,
+  .gantt-architecture-node small,
+  .gantt-architecture-node em {
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  .gantt-architecture-node span {
+    color: rgba(120, 245, 189, 0.55);
+    font-size: 0.58rem;
+  }
+
+  .gantt-architecture-node small {
+    display: block;
+    margin-top: 0.2rem;
+    color: rgba(120, 245, 189, 0.72);
+    font-size: 0.58rem;
+  }
+
+  .gantt-architecture-node em {
+    display: block;
+    margin-top: 0.18rem;
+    color: rgba(240, 237, 228, 0.52);
+    font-size: 0.54rem;
+  }
+
+  .gantt-dev-hero-pill,
+  .gantt-dev-pill {
+    border: 1px solid rgba(120, 245, 189, 0.22);
+    background: rgba(120, 245, 189, 0.08);
+    border-radius: 999px;
+    color: rgba(240, 237, 228, 0.88);
+    font-size: 0.61rem;
+    font-weight: 800;
+    padding: 0.28rem 0.48rem;
+    white-space: nowrap;
+  }
+
+  .gantt-dev-hero-pill {
+    border-color: rgba(120, 245, 189, 0.36);
+    background: rgba(120, 245, 189, 0.12);
+  }
+
+  .gantt-dev-pill.is-secondary {
+    opacity: 0.48;
+  }
+
+  .gantt-ai-workflow,
+  .gantt-dev-card {
+    border-radius: 16px;
+    padding: 0.82rem 0.9rem;
+  }
+
+  .gantt-ai-workflow {
+    border-color: rgba(120, 245, 189, 0.18);
+    background:
+      radial-gradient(circle at 100% 0%, rgba(120, 245, 189, 0.12), transparent 36%),
+      linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.026));
+  }
+
+  .gantt-ai-row {
+    display: flex;
+    align-items: center;
+    gap: 0.58rem;
+    color: rgba(240, 237, 228, 0.72);
+    font-size: 0.66rem;
+    font-weight: 750;
+  }
+
+  .gantt-ai-row span {
+    width: 0.42rem;
+    height: 0.42rem;
+    border-radius: 999px;
+    background: rgba(120, 245, 189, 0.78);
+    box-shadow: 0 0 12px rgba(120, 245, 189, 0.42);
+  }
+
+  .gantt-capability-showcase {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .gantt-capability-card {
+    min-height: 4.2rem;
+    border-radius: 14px;
+    padding: 0.68rem 0.72rem;
+  }
+
+  .gantt-capability-card p {
+    color: rgba(255, 255, 255, 0.94);
+    font-size: 0.68rem;
+    font-weight: 950;
+    line-height: 1.18;
+  }
+
+  .gantt-capability-card span {
+    display: block;
+    margin-top: 0.45rem;
+    color: rgba(120, 245, 189, 0.76);
+    font-size: 0.54rem;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+
+  @keyframes topologyDrift {
+    from { transform: translate3d(-1.2%, -0.8%, 0); }
+    to { transform: translate3d(1.2%, 0.8%, 0); }
+  }
+
+  @keyframes dataPulse {
+    0%, 100% { opacity: 0.55; transform: translateX(-2%); }
+    50% { opacity: 0.95; transform: translateX(3%); }
+  }
+
+  @keyframes orbitPulse {
+    0%, 100% { opacity: 0.5; transform: scale(0.9); }
+    50% { opacity: 1; transform: scale(1.25); }
+  }
+
+  .finance-slide {
+    background:
+      radial-gradient(circle at 18% 18%, rgba(120, 245, 189, 0.09), transparent 28%),
+      radial-gradient(circle at 88% 82%, rgba(216, 179, 92, 0.08), transparent 30%),
+      linear-gradient(160deg, rgba(4, 17, 12, 0.98), rgba(2, 8, 4, 0.995));
+  }
+
+  .finance-bg-grid,
+  .finance-bg-flow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .finance-bg-grid {
+    opacity: 0.18;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .finance-bg-flow {
+    opacity: 0.36;
+    background:
+      linear-gradient(135deg, transparent 18%, rgba(120, 245, 189, 0.12) 18.15%, transparent 18.4%),
+      linear-gradient(28deg, transparent 62%, rgba(216, 179, 92, 0.12) 62.15%, transparent 62.4%);
+    animation: topologyDrift 14s ease-in-out infinite alternate;
+  }
+
+  .finance-eyebrow,
+  .finance-panel-kicker {
+    color: rgba(120, 245, 189, 0.78);
+    font-size: 0.58rem;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .finance-title {
+    margin-top: 0.35rem;
+    color: rgba(255, 255, 255, 0.96);
+    font-size: clamp(1.35rem, 2.1vw, 2rem);
+    font-weight: 950;
+    line-height: 1.14;
+  }
+
+  .finance-subtitle {
+    margin-top: 0.28rem;
+    max-width: 48rem;
+    color: rgba(240, 237, 228, 0.66);
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1.48;
+  }
+
+  .finance-profit-chip,
+  .finance-total-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    border: 1px solid rgba(120, 245, 189, 0.22);
+    background: rgba(120, 245, 189, 0.08);
+    border-radius: 999px;
+    color: rgba(120, 245, 189, 0.9);
+    font-size: 0.58rem;
+    font-weight: 850;
+    padding: 0.38rem 0.62rem;
+    white-space: nowrap;
+  }
+
+  .finance-kpi-card,
+  .finance-panel,
+  .finance-revenue-equation,
+  .finance-bottom-callout,
+  .finance-growth-panel,
+  .finance-callout {
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.028));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 22px 64px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(18px);
+  }
+
+  .finance-kpi-card {
+    min-height: 5.75rem;
+    border-radius: 16px;
+    padding: 0.62rem 0.76rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .finance-kpi-card::after {
+    content: '';
+    position: absolute;
+    inset: auto 8% -28% 8%;
+    height: 48%;
+    background: radial-gradient(ellipse, rgba(120, 245, 189, 0.13), transparent 64%);
+    filter: blur(12px);
+  }
+
+  .finance-kpi-id {
+    color: rgba(120, 245, 189, 0.76);
+    font-size: 0.58rem;
+    font-weight: 950;
+  }
+
+  .finance-kpi-card svg {
+    color: rgba(120, 245, 189, 0.72);
+  }
+
+  .finance-kpi-label {
+    margin-top: 0.42rem;
+    color: rgba(240, 237, 228, 0.72);
+    font-size: 0.66rem;
+    font-weight: 850;
+  }
+
+  .finance-kpi-value {
+    margin-top: 0.14rem;
+    color: rgba(255, 255, 255, 0.98);
+    font-size: clamp(1.02rem, 1.45vw, 1.38rem);
+    font-weight: 950;
+    letter-spacing: 0;
+    text-align: right;
+  }
+
+  .finance-kpi-note {
+    margin-top: 0.24rem;
+    color: rgba(240, 237, 228, 0.5);
+    font-size: 0.5rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .finance-panel {
+    border-radius: 20px;
+    padding: 0.58rem 0.68rem;
+    min-height: 0;
+  }
+
+  .finance-cost-panel {
+    border-color: rgba(120, 245, 189, 0.16);
+    background:
+      radial-gradient(circle at 12% 18%, rgba(120, 245, 189, 0.11), transparent 32%),
+      linear-gradient(160deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.026));
+  }
+
+  .finance-opex-panel {
+    border-color: rgba(216, 179, 92, 0.16);
+    background:
+      radial-gradient(circle at 12% 18%, rgba(216, 179, 92, 0.105), transparent 32%),
+      linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.024));
+  }
+
+  .finance-revenue-panel {
+    border-color: rgba(120, 245, 189, 0.2);
+    background:
+      radial-gradient(circle at 82% 6%, rgba(120, 245, 189, 0.16), transparent 35%),
+      radial-gradient(circle at 12% 92%, rgba(216, 179, 92, 0.075), transparent 34%),
+      linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.026));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 38px rgba(120, 245, 189, 0.055);
+  }
+
+  .finance-panel-title {
+    margin-top: 0.14rem;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 0.68rem;
+    font-weight: 950;
+    line-height: 1.25;
+  }
+
+  .finance-total-badge {
+    border-color: rgba(216, 179, 92, 0.26);
+    background: rgba(216, 179, 92, 0.09);
+    color: rgba(216, 179, 92, 0.95);
+  }
+
+  .finance-cost-row {
+    position: relative;
+    border-radius: 10px;
+    padding: 0.38rem 0.52rem 0.44rem;
+    background: rgba(255, 255, 255, 0.025);
+  }
+
+  .finance-cost-row.is-highlight {
+    border: 1px solid rgba(120, 245, 189, 0.26);
+    background: rgba(120, 245, 189, 0.075);
+  }
+
+  .finance-cost-row.is-priority {
+    border: 1px solid rgba(120, 245, 189, 0.22);
+    background: rgba(120, 245, 189, 0.06);
+  }
+
+  .finance-cost-row.is-priority:first-child {
+    border-color: rgba(120, 245, 189, 0.36);
+    background: rgba(120, 245, 189, 0.095);
+    box-shadow: 0 0 22px rgba(120, 245, 189, 0.08);
+  }
+
+  .finance-cost-row.is-gold.is-priority {
+    border-color: rgba(216, 179, 92, 0.28);
+    background: rgba(216, 179, 92, 0.065);
+  }
+
+  .finance-cost-row.is-gold.is-priority:first-child {
+    border-color: rgba(216, 179, 92, 0.38);
+    background: rgba(216, 179, 92, 0.09);
+    box-shadow: 0 0 22px rgba(216, 179, 92, 0.08);
+  }
+
+  .finance-cost-row.is-muted {
+    opacity: 0.64;
+  }
+
+  .finance-cost-row span {
+    color: rgba(240, 237, 228, 0.82);
+    font-size: 0.58rem;
+    font-weight: 800;
+  }
+
+  .finance-cost-row strong {
+    color: rgba(255, 255, 255, 0.84);
+    font-size: 0.55rem;
+    font-weight: 850;
+  }
+
+  .finance-cost-row em {
+    position: absolute;
+    left: 0.62rem;
+    bottom: 0.24rem;
+    color: rgba(120, 245, 189, 0.72);
+    font-size: 0.5rem;
+    font-style: normal;
+    font-weight: 900;
+  }
+
+  .finance-cost-track {
+    height: 0.28rem;
+    margin-top: 0.28rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.075);
+  }
+
+  .finance-cost-fill {
+    height: 100%;
+    transform-origin: right center;
+    border-radius: inherit;
+    background: linear-gradient(90deg, rgba(120, 245, 189, 0.38), rgba(120, 245, 189, 0.9));
+    box-shadow: 0 0 14px rgba(120, 245, 189, 0.24);
+  }
+
+  .finance-cost-row.is-gold .finance-cost-fill {
+    background: linear-gradient(90deg, rgba(216, 179, 92, 0.35), rgba(216, 179, 92, 0.92));
+    box-shadow: 0 0 14px rgba(216, 179, 92, 0.22);
+  }
+
+  .finance-cost-row.is-gold em {
+    color: rgba(216, 179, 92, 0.78);
+  }
+
+  .finance-revenue-card {
+    min-height: 3.55rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 15px;
+    padding: 0.48rem;
+    background: rgba(255, 255, 255, 0.035);
+  }
+
+  .finance-revenue-card span {
+    color: rgba(216, 179, 92, 0.8);
+    font-size: 0.52rem;
+    font-weight: 950;
+  }
+
+  .finance-revenue-card p {
+    margin-top: 0.25rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.58rem;
+    font-weight: 900;
+    line-height: 1.35;
+  }
+
+  .finance-revenue-card small {
+    display: block;
+    margin-top: 0.22rem;
+    color: rgba(240, 237, 228, 0.54);
+    font-size: 0.47rem;
+    font-weight: 650;
+    line-height: 1.45;
+  }
+
+  .finance-callout {
+    display: flex;
+    align-items: center;
+    border-color: rgba(216, 179, 92, 0.18);
+    border-radius: 18px;
+    padding: 0.76rem 0.9rem;
+    background:
+      radial-gradient(circle at 100% 0%, rgba(216, 179, 92, 0.12), transparent 34%),
+      rgba(216, 179, 92, 0.045);
+  }
+
+  .finance-assumptions-card {
+    border: 1px solid rgba(120, 245, 189, 0.14);
+    border-radius: 16px;
+    padding: 0.46rem 0.58rem;
+    background:
+      radial-gradient(circle at 100% 0%, rgba(120, 245, 189, 0.10), transparent 35%),
+      rgba(120, 245, 189, 0.04);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .finance-assumptions-card svg {
+    color: rgba(120, 245, 189, 0.74);
+  }
+
+  .finance-assumptions-card p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.58rem;
+    font-weight: 950;
+  }
+
+  .finance-assumptions-card span {
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.045);
+    color: rgba(240, 237, 228, 0.64);
+    font-size: 0.47rem;
+    font-weight: 750;
+    line-height: 1.3;
+    padding: 0.18rem 0.36rem;
+  }
+
+  .finance-revenue-equation {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-color: rgba(216, 179, 92, 0.18);
+    border-radius: 18px;
+    padding: 0.56rem 0.68rem;
+    background:
+      linear-gradient(110deg, rgba(216, 179, 92, 0.08), transparent 42%),
+      rgba(255, 255, 255, 0.035);
+  }
+
+  .finance-revenue-equation p {
+    color: rgba(216, 179, 92, 0.86);
+    font-size: 0.58rem;
+    font-weight: 950;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .finance-equation-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+    margin-top: 0.45rem;
+  }
+
+  .finance-equation-line span {
+    flex: 1;
+    border: 1px solid rgba(120, 245, 189, 0.14);
+    border-radius: 999px;
+    background: rgba(120, 245, 189, 0.055);
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.48rem;
+    font-weight: 850;
+    line-height: 1.25;
+    padding: 0.3rem 0.36rem;
+    text-align: center;
+  }
+
+  .finance-equation-line b {
+    color: rgba(216, 179, 92, 0.9);
+    font-size: 0.72rem;
+    font-weight: 950;
+  }
+
+  .finance-revenue-equation small {
+    display: block;
+    margin-top: 0.44rem;
+    color: rgba(240, 237, 228, 0.62);
+    font-size: 0.5rem;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+
+  .finance-bottom-callout {
+    border-color: rgba(120, 245, 189, 0.14);
+    border-radius: 18px;
+    padding: 0.42rem 0.66rem;
+    background:
+      linear-gradient(90deg, rgba(120, 245, 189, 0.1), rgba(216, 179, 92, 0.055), transparent),
+      rgba(255, 255, 255, 0.034);
+  }
+
+  .finance-bottom-callout p {
+    color: rgba(240, 237, 228, 0.74);
+    font-size: 0.56rem;
+    font-weight: 800;
+    line-height: 1.42;
+  }
+
+  .finance-callout p {
+    color: rgba(240, 237, 228, 0.78);
+    font-size: 0.72rem;
+    font-weight: 800;
+    line-height: 1.75;
+  }
+
+  .finance-growth-panel {
+    border-radius: 20px;
+    padding: 0.72rem 0.9rem;
+  }
+
+  .finance-growth-note {
+    max-width: 24rem;
+    color: rgba(240, 237, 228, 0.54);
+    font-size: 0.62rem;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+
+  .finance-year-card {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 0.78rem;
+    min-height: 5.05rem;
+    border: 1px solid rgba(120, 245, 189, 0.13);
+    border-radius: 16px;
+    padding: 0.58rem;
+    background: rgba(120, 245, 189, 0.045);
+  }
+
+  .finance-year-card.is-negative {
+    border-color: rgba(216, 179, 92, 0.14);
+    background: rgba(216, 179, 92, 0.045);
+  }
+
+  .finance-year-card.is-turning-point {
+    border-color: rgba(120, 245, 189, 0.34);
+    background:
+      radial-gradient(circle at 100% 0%, rgba(120, 245, 189, 0.13), transparent 42%),
+      rgba(120, 245, 189, 0.075);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 26px rgba(120, 245, 189, 0.08);
+  }
+
+  .finance-growth-bars {
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    height: 100%;
+    min-height: 3.45rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.035);
+  }
+
+  .finance-growth-bar {
+    width: 0.82rem;
+    min-height: 0.8rem;
+    transform-origin: bottom;
+    border-radius: 999px 999px 0.25rem 0.25rem;
+    background: linear-gradient(180deg, rgba(120, 245, 189, 0.95), rgba(120, 245, 189, 0.28));
+    box-shadow: 0 0 18px rgba(120, 245, 189, 0.24);
+  }
+
+  .finance-year-card.is-negative .finance-growth-bar {
+    background: linear-gradient(180deg, rgba(216, 179, 92, 0.95), rgba(216, 179, 92, 0.25));
+    box-shadow: 0 0 18px rgba(216, 179, 92, 0.18);
+  }
+
+  .finance-year-card p {
+    color: rgba(255, 255, 255, 0.91);
+    font-size: 0.72rem;
+    font-weight: 950;
+  }
+
+  .finance-year-card span {
+    display: block;
+    margin-top: 0.26rem;
+    color: rgba(240, 237, 228, 0.56);
+    font-size: 0.55rem;
+    font-weight: 700;
+  }
+
+  .finance-year-card b {
+    color: rgba(255, 255, 255, 0.84);
+    font-weight: 900;
+  }
+
+  .finance-year-card em {
+    display: inline-flex;
+    margin-top: 0.45rem;
+    border-radius: 999px;
+    background: rgba(120, 245, 189, 0.09);
+    color: rgba(120, 245, 189, 0.82);
+    font-size: 0.52rem;
+    font-style: normal;
+    font-weight: 900;
+    padding: 0.24rem 0.48rem;
+  }
+
+  .finance-year-card.is-negative em {
+    background: rgba(216, 179, 92, 0.09);
+    color: rgba(216, 179, 92, 0.86);
+  }
+
+  .innovation-card {
+    transition:
+      transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 220ms ease,
+      filter 220ms ease,
+      box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 220ms ease;
+  }
+
+  .innovation-card-grid:hover .innovation-card {
+    opacity: 0.34 !important;
+    filter: blur(2.5px) !important;
+    transform: scale(0.985) !important;
+  }
+
+  .innovation-card-grid .innovation-card:hover {
+    z-index: 30 !important;
+    opacity: 1 !important;
+    filter: blur(0) !important;
+    transform: scale(1.055) translateY(-2px) !important;
+    border-color: rgba(120, 245, 189, 0.34) !important;
+    box-shadow:
+      0 28px 88px rgba(120, 245, 189, 0.18),
+      0 0 0 1px rgba(120, 245, 189, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
   }
 }
